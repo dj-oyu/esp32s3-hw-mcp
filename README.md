@@ -69,6 +69,8 @@ hermes mcp add esp32s3-hw --command uvx --args --from git+https://github.com/dj-
 
 短い別名 `esp32-hw-mcp` も同じサーバーを起動する（どちらの名前も同じ `main` を指す）。
 
+[`mcp-gateway`](https://github.com/dj-oyu/mcp-gateway) 配下の常駐バックエンドとして運用したい場合は、補足ドキュメント [docs/supplement-mcp-gateway.md](docs/supplement-mcp-gateway.md) を参照してください。
+
 ## 公開・ライセンス方針
 
 - **ライセンスは付与しない（All rights reserved）。** 事実の出所が Espressif Systems の著作物である
