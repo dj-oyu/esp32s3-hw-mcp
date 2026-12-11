@@ -6,6 +6,10 @@ ESP32-S3 の **PIE（Processor Instruction Extensions, `EE.*` 命令）・レジ
 
 公開: https://github.com/dj-oyu/esp32s3-hw-mcp
 
+## SBCでの常駐（Go）
+
+Linux ARM64用バイナリには、PIE・レジスタ・既存の実測データを同梱しています。Gatewayへの登録と30秒アイドル時のメモリ回収については [SBC常駐用Goサーバー](docs/go-service.md) を参照してください。
+
 ## 動かし方（uvx：クローン不要）
 
 ```bash

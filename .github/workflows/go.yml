@@ -1,0 +1,21 @@
+name: Verify Go MCP
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  go-and-stdio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python tools/build_go_reference.py --check
+      - run: go test ./...
+      - run: go build -trimpath -o dist/esp32s3-hw-mcp .
+      - run: ESP32S3_IDLE_AFTER=5ms ESP32S3_SERVER_CMD="$PWD/dist/esp32s3-hw-mcp" python tools/test_mcp_server.py
+      - run: GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o dist/esp32s3-hw-mcp-linux-arm64 .

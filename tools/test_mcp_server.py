@@ -54,7 +54,7 @@ def skip(label: str) -> None:
 
 def payload(result) -> dict:
     """Tool result -> dict, whether the SDK returned structured content or a JSON text block."""
-    sc = getattr(result, "structuredContent", None)
+    sc = getattr(result, "structured_content", None) or getattr(result, "structuredContent", None)
     if isinstance(sc, dict) and sc:
         return sc.get("result", sc) if set(sc) == {"result"} else sc
     for item in getattr(result, "content", []) or []:
@@ -656,7 +656,7 @@ async def main() -> int:
                               if a["shipped_in_wheel"] and a["route_kind"] in ("extracted", "measured")
                               and not a["present"]]))
             check("the registry says which copy of the knowledge answered, and how it was chosen",
-                  reg["roots"]["data"]["source"] in ("env", "wheel", "repo")
+                  reg["roots"]["data"]["source"] in ("env", "wheel", "repo", "embedded")
                   and reg["roots"]["data"]["exists"] and reg["roots"]["data"]["searched"],
                   json.dumps(reg["roots"]["data"])[:220])
             reg_doc = json.loads((await session.read_resource("esp32s3://registry")).contents[0].text)
